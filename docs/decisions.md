@@ -1423,3 +1423,64 @@ The next additions, in the order recommended:
 8. Carried over: Project X's "On the way" tag, the Security+ wording, the
    Node 24 check in the Pages build log, cutting the projects page, then
    Wrangler deploys and Terraform.
+
+## 2026-12-10 (resume, list updates, Bad Take, the sleeve font fix)
+
+### What changed
+
+- **New resume.** `public/resume.pdf` is now the newest version of the resume
+  (December 2026). It adds an IT support skills line and updated bullets.
+- **Video Games.** Dark Souls III joins the Top 20 at 18 with Joe's note.
+  Hollow Knight, Terraria and Katana Zero are now 14, 15 and 16, Metroid Dread
+  moved to 19, Marvel's Spider-Man: Miles Morales moved to the honorable
+  mentions, and Balatro is out.
+- **Record collection.** Project X arrived, so its "On the way" tag is gone.
+  The gift badges are off the cover wall. The `gift` flags stay in
+  `src/data/collection.json`, so the badge can come back with a small change.
+- **Projects page.** New entry for Bad Take, a 2D action roguelike Joe is
+  building with Claude Code. He designed it, made most of its 26 beats (a few
+  came from friends), and directs the art and writing.
+- **Now page.** The PowerShell section is shorter: one script written so far,
+  a drive space and service health check. The list of future scripts and the
+  promise of a public repository are gone. Updated date: December 10, 2026.
+- **Inter bold is loaded.** `astro.config.mjs` now asks for Inter at 700 as
+  well as 400, 500 and 600.
+- Merged as pull request #36 and checked on the live site: all 12 routes
+  return 200, `/resume.pdf` is byte-identical, and the new content and the
+  700 font face are served.
+
+### Why
+
+- **The newest resume** because it is the most current and its IT support
+  line fits how the site presents Joe.
+- **Gift badges removed** because the cover wall looked cluttered.
+- **A plainer PowerShell section** so it only says what Joe has done and can
+  talk about, without committing to a roadmap he has not decided on.
+- **Bad Take names Claude Code** because that is how it was built, and the
+  site already names Claude Code for itself.
+- **The font fix:** see What broke.
+
+### What broke
+
+- **Sleeve titles looked clipped** on Joe's screen, on the left edges of the
+  J in "Joe's", the T in "Top" and the digits. The sleeve labels are bold
+  (700), but only Inter 400 to 600 was loaded, so the browser faked the bold
+  by thickening the 600 letters. On Windows that thickening only grows to the
+  right, so left edges looked shaved. Loading the real 700 weight fixed it,
+  confirmed with a 1x screenshot compared against Joe's. Any other place that
+  uses bold body text now gets the real bold too.
+- The new ranked list Joe sent left out Katana Zero while keeping the other
+  numbers, which only worked with it still in the list. It was kept, and Joe
+  then placed it at 16.
+
+### What is next
+
+1. **Record Store spacing,** still the first layout item.
+2. **Raise HSTS** to `max-age=31536000`. It is still one day.
+3. **Content-Security-Policy,** report-only first.
+4. **A visitor counter on Workers and KV.**
+5. **Movie notes,** Joe's to write.
+6. Loose ends: the Phillies and Raaz Da Rukkuz photos; the Letterboxd, Steam
+   and Spotify links; the release year spot-check; the empty `bad-take` file
+   in the repo folder; the Security+ wording; the Node 24 check in the Pages
+   build log; then Wrangler deploys and Terraform.

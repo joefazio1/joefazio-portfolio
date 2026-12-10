@@ -486,6 +486,12 @@ The copy of a file your own browser keeps so it does not download it twice. It i
 ### Hard reload
 Reloading a page while telling the browser to ignore its cache (Ctrl+Shift+R). The fix when the site on disk is correct but the screen is not.
 
+### Font weight
+How thick a typeface's letters are, as a number: 400 is regular, 600 semibold, 700 bold. Each weight is its own font file, and the site only downloads the weights it lists.
+
+### Synthetic (faux) bold
+What a browser does when a page asks for a bold weight the site never loaded: it fakes bold by thickening the nearest lighter weight. It looks worse than the real file, and on Windows it can make letters look clipped on one side.
+
 ## Page layout
 
 ### CSS Grid
