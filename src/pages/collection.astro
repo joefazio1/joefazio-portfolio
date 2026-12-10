@@ -6,7 +6,8 @@ import previews from '../data/previews.json';
 
 // Every record and CD Joe owns lives in src/data/collection.json. `art` names
 // a file in src/assets/covers/; with no art the tile is a plain colored
-// square. `gift`, `soon` and `single` add a small corner mark, and `top25`
+// square. `soon` and `single` add a small corner mark (`gift` is recorded in
+// the data but no longer shown on the page), and `top25`
 // or `mention` links the record to its entry on /albums (which links back here with
 // ?play=<art>). `cleanClip` marks a clip Apple flags explicit but that Joe
 // listened to and found clean, so it autoplays like the rest. The 30-second clips in previews.json come from
@@ -48,7 +49,6 @@ const walls = [
   { heading: 'Vinyl', kind: 'vinyl', items: await prep(collection.vinyl) },
   { heading: 'CD', kind: 'cd', items: await prep(collection.cd) },
 ];
-const giftNote = 'This one was a gift! :)';
 ---
 
 <Layout
@@ -166,19 +166,12 @@ const giftNote = 'This one was a gift! :)';
               data-clip={r.clip?.url}
               data-apple={r.clip?.apple}
               data-explicit={r.clip?.explicit && !r.cleanClip ? 'true' : undefined}
-              data-gift={r.gift ? 'true' : undefined}
               data-top={r.top25 || r.mention ? r.art : undefined}
               data-mention={r.mention ? 'true' : undefined}
-              aria-label={`Play ${r.title} by ${r.artist}${r.tag ? `, ${r.tag}` : ''}${r.gift ? ', a gift' : ''}`}
+              aria-label={`Play ${r.title} by ${r.artist}${r.tag ? `, ${r.tag}` : ''}`}
             >
               {r.src && <img src={r.src} alt="" width="120" height="120" loading="lazy" decoding="async" />}
               {r.tag && <span class="tag">{r.tag}</span>}
-              {r.gift && (
-                <span class="gift" aria-hidden="true">
-                  <span class="gift-icon">🎁</span>
-                  <span class="gift-note">{giftNote}</span>
-                </span>
-              )}
               <span class="name">{r.title}</span>
             </button>
           ))}
@@ -366,10 +359,6 @@ const giftNote = 'This one was a gift! :)';
   const put = (t: HTMLElement, auto: boolean) => (t.dataset.kind === 'cd' ? playCd(t, auto) : playVinyl(t, auto));
 
   document.querySelectorAll<HTMLElement>('.tile').forEach((t) => {
-    t.querySelector('.gift')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      (e.currentTarget as HTMLElement).classList.toggle('open');
-    });
     t.addEventListener('click', () => {
       put(t, true);
       document.querySelector('.stereo')!.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
@@ -1048,7 +1037,7 @@ const giftNote = 'This one was a gift! :)';
     line-clamp: 2;
   }
 
-  /* Corner marks: "On the way" or "12-inch" top left, gift top right. */
+  /* Corner mark: "On the way" or "12-inch", top left. */
   .tag {
     position: absolute;
     top: 4px;
@@ -1063,50 +1052,6 @@ const giftNote = 'This one was a gift! :)';
     text-transform: uppercase;
     line-height: 1.6;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  }
-  /* The gift badge. Hover it (or tap it on a phone) and it opens into a
-     small label with the note; it stays inside the cover. */
-  .gift {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    max-width: calc(100% - 8px);
-    min-width: 22px;
-    min-height: 22px;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    border-radius: 11px;
-    background: rgba(10, 12, 16, 0.7);
-    color: #f2f5f9;
-    font-size: 0.75rem;
-    line-height: 1;
-  }
-  .gift-icon {
-    width: 22px;
-    text-align: center;
-    flex: 0 0 auto;
-  }
-  .gift-note {
-    display: none;
-    font-size: 0.62rem;
-    font-weight: 700;
-    line-height: 1.3;
-    padding: 3px 8px 3px 0;
-  }
-  .gift.open .gift-note {
-    display: block;
-  }
-  .gift.open {
-    background: rgba(10, 12, 16, 0.88);
-  }
-  @media (hover: hover) {
-    .gift:hover .gift-note {
-      display: block;
-    }
-    .gift:hover {
-      background: rgba(10, 12, 16, 0.88);
-    }
   }
   .cd-tile {
     box-shadow:

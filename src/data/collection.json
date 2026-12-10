@@ -19,7 +19,7 @@
     { "title": "Ctrl", "artist": "SZA", "art": "ctrl", "mention": true, "song": "Love Galore" },
     { "title": "MM..FOOD (20th Anniversary)", "artist": "MF DOOM", "art": "mmfood", "song": "One Beer", "cleanClip": true },
     { "title": "A Great Chaos", "artist": "Ken Carson", "art": "great-chaos", "top25": true, "song": "Fighting My Demons" },
-    { "title": "Project X", "artist": "Ken Carson", "art": "project-x", "mention": true, "soon": true, "song": "Run + Ran" },
+    { "title": "Project X", "artist": "Ken Carson", "art": "project-x", "mention": true, "song": "Run + Ran" },
     { "title": "Eternal Atake", "artist": "Lil Uzi Vert", "art": "eternal-atake", "mention": true, "song": "You Better Move", "cleanClip": true },
     { "title": "2 Alivë (Geëk Pack)", "artist": "Yeat", "art": "2alive", "top25": true, "song": "Jump" },
     { "title": "IGOR", "artist": "Tyler, the Creator", "art": "igor", "top25": true, "song": "IGOR'S THEME" },
