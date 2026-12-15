@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 
-// My top 25, in rough order. `note` is a one-line reason, filled in over time.
+// My top 15, in rough order. `note` is a one-line reason, filled in over time.
 // Leave a note empty and the row simply renders without one.
 const films = [
   { title: 'Memento', year: 2000, note: '' },
@@ -20,16 +20,20 @@ const films = [
   { title: 'Inglourious Basterds', year: 2009, note: '' },
   { title: 'Avengers: Infinity War', year: 2018, note: '' },
   { title: 'Avengers: Endgame', year: 2019, note: '' },
-  { title: 'Dead Poets Society', year: 1989, note: '' },
-  { title: 'The Hateful Eight', year: 2015, note: '' },
-  { title: "Pirates of the Caribbean: At World's End", year: 2007, note: '' },
-  { title: "Pirates of the Caribbean: Dead Man's Chest", year: 2006, note: '' },
-  { title: 'My Cousin Vinny', year: 1992, note: '' },
-  { title: 'GoodFellas', year: 1990, note: '' },
-  { title: 'Uncut Gems', year: 2019, note: '' },
-  { title: 'Fargo', year: 1996, note: '' },
-  { title: 'Rocky', year: 1976, note: '' },
-  { title: 'Rango', year: 2011, note: '' },
+];
+
+// Unranked. The page sorts these alphabetically, so order here does not matter. No notes.
+const mentions = [
+  { title: 'Dead Poets Society', year: 1989 },
+  { title: 'The Hateful Eight', year: 2015 },
+  { title: "Pirates of the Caribbean: At World's End", year: 2007 },
+  { title: "Pirates of the Caribbean: Dead Man's Chest", year: 2006 },
+  { title: 'My Cousin Vinny', year: 1992 },
+  { title: 'GoodFellas', year: 1990 },
+  { title: 'Uncut Gems', year: 2019 },
+  { title: 'Fargo', year: 1996 },
+  { title: 'Rocky', year: 1976 },
+  { title: 'Rango', year: 2011 },
 ];
 
 // Posters come from TMDB via scripts/fetch_posters.py, saved under the
@@ -39,14 +43,14 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 ---
 
 <Layout
-  title="Top 25 Movies | Joe Fazio"
-  description="Joe Fazio's twenty-five favorite movies of all time."
+  title="Top 15 Movies | Joe Fazio"
+  description="Joe Fazio's fifteen favorite movies of all time, plus honorable mentions."
 >
   <p class="back"><a href="/records">Back to The Record Store</a></p>
 
-  <h1>Joe's Top 25 Movies</h1>
+  <h1>Joe's Top 15 Movies</h1>
   <p class="lede">
-    My twenty-five favorite movies of all time. Subjective, and ranked on more
+    My fifteen favorite movies of all time. Subjective, and ranked on more
     than just the story: how they look, how they hold up on a rewatch, and the
     nostalgia they carry. Notes are getting added as I write them.
   </p>
@@ -73,6 +77,22 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
       ))
     }
   </ol>
+
+  <h2>Honorable mentions</h2>
+
+  <ul class="ranked mentions">
+    {
+      [...mentions]
+        .sort((x, y) => x.title.localeCompare(y.title))
+        .map((f) => (
+          <li>
+            <span class="title">
+              {f.title} <span class="year">({f.year})</span>
+            </span>
+          </li>
+        ))
+    }
+  </ul>
 
   <p class="credit">
     Posters from TMDB. This site uses the TMDB API but is not endorsed or
@@ -160,5 +180,29 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .credit {
     font-size: 0.8rem;
     color: var(--dim);
+  }
+
+  h2 {
+    margin: 0 0 0.5rem;
+  }
+
+  /* Honorable mentions: smaller than the ranked list, two columns when there
+     is room, and sorted alphabetically so they do not read as ranked. */
+  .mentions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    column-gap: 1.75rem;
+  }
+
+  .mentions li {
+    padding: 0.4rem 0;
+  }
+
+  .mentions li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mentions .title {
+    font-size: 0.9rem;
   }
 </style>
