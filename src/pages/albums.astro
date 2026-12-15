@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import collection from '../data/collection.json';
 import Spin from '../components/Spin.astro';
+import { Image } from 'astro:assets';
 
 // My top 25. Every `note` is my own handwritten write-up; only typos get
 // fixed. `owned` is the album's `art` slug in src/data/collection.json when
@@ -84,6 +85,15 @@ const albums = [
   },
 ];
 
+// Cover thumbnails for the ranked list. An owned album reuses its collection
+// cover; the rest come from scripts/fetch_album_covers.py, saved under the
+// title's slug. Rerun the script after adding an album.
+const owned = import.meta.glob<{ default: ImageMetadata }>('../assets/covers/*.jpg', { eager: true });
+const fetched = import.meta.glob<{ default: ImageMetadata }>('../assets/album-covers/*.jpg', { eager: true });
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const cover = (a: { title: string; owned?: string }) =>
+  (a.owned ? owned[`../assets/covers/${a.owned}.jpg`] : fetched[`../assets/album-covers/${slug(a.title)}.jpg`]).default;
+
 // Which owned albums are CDs, so the link names the right player.
 const cds = new Set(collection.cd.map((r) => r.art));
 
@@ -125,6 +135,7 @@ const mentions = [
       albums.map((a, i) => (
         <li id={a.owned}>
           <span class="rank">{String(i + 1).padStart(2, '0')}</span>
+          <Image class="cover" src={cover(a)} alt="" widths={[90, 180]} sizes="4.5rem" />
           <span class="body">
             <span class="title">
               {a.title} <span class="year">({a.year})</span>
@@ -168,6 +179,8 @@ const mentions = [
       ))
     }
   </ul>
+
+  <p class="credit">Album covers from Apple Music and Deezer.</p>
 
   <p class="back"><a href="/records">Back to The Record Store</a></p>
 </Layout>
@@ -229,6 +242,23 @@ const mentions = [
     font-weight: 600;
     color: var(--accent);
     padding-top: 0.1rem;
+  }
+
+  /* Square cover beside the entry, pinned to the top so long notes run
+     down past it. */
+  .ranked :global(.cover) {
+    flex: 0 0 4.5rem;
+    align-self: flex-start;
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: cover;
+    border-radius: 3px;
+    margin-top: 0.2rem;
+  }
+
+  .credit {
+    font-size: 0.8rem;
+    color: var(--dim);
   }
 
   .body {

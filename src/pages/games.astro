@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
 
 // My top 20, in rough order. `note` is a short reason, filled in over time.
 // Leave a note empty and the row simply renders without one. A blank line
@@ -58,6 +59,13 @@ const mentions = [
   { title: "Marvel's Spider-Man: Miles Morales", year: 2020 },
   { title: 'Pokemon Platinum and SoulSilver', year: '2008, 2009' },
 ];
+
+// Box art for the ranked list comes from SteamGridDB via
+// scripts/fetch_game_art.py, saved under the title's slug. A game with no
+// saved cover just renders without one.
+const art = import.meta.glob<{ default: ImageMetadata }>('../assets/game-art/*.jpg', { eager: true });
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const cover = (t: string) => art[`../assets/game-art/${slug(t)}.jpg`]?.default;
 ---
 
 <Layout
@@ -78,6 +86,9 @@ const mentions = [
       games.map((g, i) => (
         <li>
           <span class="rank">{String(i + 1).padStart(2, '0')}</span>
+          {cover(g.title) && (
+            <Image class="poster" src={cover(g.title)!} alt="" widths={[90, 180]} sizes="4.5rem" />
+          )}
           <span class="body">
             <span class="title">
               {g.title} <span class="year">({g.year})</span>
@@ -147,6 +158,17 @@ const mentions = [
 
   .ranked li:last-child {
     border-bottom: none;
+  }
+
+  /* Box art beside the entry, pinned to the top so long notes run down
+     past it. */
+  .ranked :global(.poster) {
+    flex: 0 0 4.5rem;
+    align-self: flex-start;
+    width: 4.5rem;
+    height: auto;
+    border-radius: 3px;
+    margin-top: 0.2rem;
   }
 
   .rank {
