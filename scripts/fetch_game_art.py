@@ -25,14 +25,10 @@ PAGE = ROOT / "src" / "pages" / "games.astro"
 OUT = ROOT / "src" / "assets" / "game-art"
 API = "https://www.steamgriddb.com/api/v2"
 
-# Entries that combine games, or whose list name differs from SteamGridDB's,
-# searched under the game whose cover should show.
+# Entries whose list name differs from SteamGridDB's, and the name to search.
 SEARCH_AS = {
-    "Hades and Hades II": "Hades",
-    "God of War and God of War Ragnarok": "God of War",
     "Pokemon Black Version 2": "Pokemon Black 2",
     "BioShock Infinite: The Complete Edition": "BioShock Infinite",
-    "Batman: Arkham Trilogy": "Batman: Arkham Collection",
 }
 
 # How many top-rated covers to pass over for a game, when the best one is not

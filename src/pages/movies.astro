@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 
-// My top 15, in rough order. `note` is a one-line reason, filled in over time.
+// My top 20, in rough order. `note` is a one-line reason, filled in over time.
 // Leave a note empty and the row simply renders without one.
 const films = [
   { title: 'Memento', year: 2000, note: '' },
@@ -14,22 +14,22 @@ const films = [
   { title: 'Jurassic Park', year: 1993, note: '' },
   { title: 'The Godfather', year: 1972, note: '' },
   { title: 'The Empire Strikes Back', year: 1980, note: '' },
-  { title: 'The Batman', year: 2022, note: '' },
   { title: '12 Angry Men', year: 1957, note: '' },
+  { title: 'The Batman', year: 2022, note: '' },
   { title: 'Harry Potter and the Deathly Hallows: Part 2', year: 2011, note: '' },
   { title: 'Inglourious Basterds', year: 2009, note: '' },
   { title: 'Avengers: Infinity War', year: 2018, note: '' },
+  { title: 'GoodFellas', year: 1990, note: '' },
+  { title: 'The Hateful Eight', year: 2015, note: '' },
+  { title: "Pirates of the Caribbean: At World's End", year: 2007, note: '' },
+  { title: 'Dead Poets Society', year: 1989, note: '' },
   { title: 'Avengers: Endgame', year: 2019, note: '' },
+  { title: 'My Cousin Vinny', year: 1992, note: '' },
 ];
 
 // Unranked. The page sorts these alphabetically, so order here does not matter. No notes.
 const mentions = [
-  { title: 'Dead Poets Society', year: 1989 },
-  { title: 'The Hateful Eight', year: 2015 },
-  { title: "Pirates of the Caribbean: At World's End", year: 2007 },
   { title: "Pirates of the Caribbean: Dead Man's Chest", year: 2006 },
-  { title: 'My Cousin Vinny', year: 1992 },
-  { title: 'GoodFellas', year: 1990 },
   { title: 'Uncut Gems', year: 2019 },
   { title: 'Fargo', year: 1996 },
   { title: 'Rocky', year: 1976 },
@@ -43,14 +43,14 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 ---
 
 <Layout
-  title="Top 15 Movies | Joe Fazio"
-  description="Joe Fazio's fifteen favorite movies of all time, plus honorable mentions."
+  title="Top 20 Movies | Joe Fazio"
+  description="Joe Fazio's twenty favorite movies of all time, plus honorable mentions."
 >
   <p class="back"><a href="/records">Back to The Record Store</a></p>
 
-  <h1>Joe's Top 15 Movies</h1>
+  <h1>Joe's Top 20 Movies</h1>
   <p class="lede">
-    My fifteen favorite movies of all time. Subjective, and ranked on more
+    My twenty favorite movies of all time. Subjective, and ranked on more
     than just the story: how they look, how they hold up on a rewatch, and the
     nostalgia they carry. Notes are getting added as I write them.
   </p>
